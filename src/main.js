@@ -3,6 +3,7 @@ import '@consistem/portal-ds/fonts.css';
 import './consulta/index.jsx';
 import logoGrafite from '@consistem/portal-ds/assets/Logos/consistem-logo-grafite.svg?url';
 import simboloCoral from '@consistem/portal-ds/assets/Logos/consistem-simbolo-coral.svg?url';
+import simboloBranco from '@consistem/portal-ds/assets/Logos/consistem-simbolo-branco.svg?url';
 import { initializeLessonPlan, refreshLessonPlanPreview } from './lesson-plan.js';
 import { APP_VERSION } from './version.js';
 import './avaliacoes.css';
@@ -2984,5 +2985,5 @@ licBatchRenew?.addEventListener('click', () => runLicBatch('reactivate'));
 licBatchWithdraw?.addEventListener('click', () => runLicBatch('withdraw'));
 
 // Logos vêm do pacote do DS (assets/Logos), não de arquivos do projeto.
-const assetsDs = { 'logo-grafite': logoGrafite, 'simbolo-coral': simboloCoral };
+const assetsDs = { 'logo-grafite': logoGrafite, 'simbolo-coral': simboloCoral, 'simbolo-branco': simboloBranco };
 document.querySelectorAll('[data-ds-asset]').forEach((el) => { const u = assetsDs[el.dataset.dsAsset]; if (u) { if (el.tagName === 'LINK') el.href = u; else el.src = u; } });
