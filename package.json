@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
     "concurrently": "^10.0.5",
     "vite": "^8.2.2"
   },
@@ -25,6 +26,8 @@
     "html2canvas": "^1.4.1",
     "jose": "^6.2.11",
     "jspdf": "^4.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

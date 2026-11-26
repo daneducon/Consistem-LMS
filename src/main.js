@@ -1,5 +1,6 @@
 import '@consistem/portal-ds/styles.css';
 import '@consistem/portal-ds/fonts.css';
+import './consulta/index.jsx';
 import logoGrafite from '@consistem/portal-ds/assets/Logos/consistem-logo-grafite.svg?url';
 import simboloCoral from '@consistem/portal-ds/assets/Logos/consistem-simbolo-coral.svg?url';
 import { initializeLessonPlan, refreshLessonPlanPreview } from './lesson-plan.js';
@@ -460,15 +461,18 @@ function setSearchLoading(loading) {
   btnText.style.display = loading ? 'none' : 'inline';
   btnLoader.style.display = loading ? 'inline-block' : 'none';
   emailInput.disabled = loading;
+  window.dispatchEvent(new CustomEvent('consulta:carregando', { detail: loading }));
 }
 
 function showSearchError(message) {
   errorMsg.textContent = message;
   errorMsg.style.display = 'block';
+  window.dispatchEvent(new CustomEvent('consulta:erro', { detail: message }));
 }
 
 function hideSearchError() {
   errorMsg.style.display = 'none';
+  window.dispatchEvent(new CustomEvent('consulta:erro', { detail: '' }));
 }
 
 if (searchClearBtn) {
@@ -863,6 +867,8 @@ function showDashboard(data) {
   dashboard.style.display = 'flex';
   dashboard.style.flexDirection = 'column';
   dashboard.style.gap = '24px';
+  // Avisa a tela nova (React) com os mesmos dados.
+  window.dispatchEvent(new CustomEvent('consulta:dados', { detail: data }));
 }
 
 // Perfil do colaborador no WordPress (colab.consistem.com.br): Cargo/Função,
