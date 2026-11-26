@@ -2,12 +2,12 @@
 // Funções puras (sem DOM), para os números serem testados. O HTML dos gráficos usa só barras e SVG, sem bibliotecas.
 
 export const COLORS = {
-  graphite: '#2e2e30',
-  coral: '#df5241',
-  gold: '#ebaf2d',
-  success: '#1e7a45', // color/feedback-positive (DS Consistem)
-  muted: 'rgba(46,46,48,0.40)', // color/text-muted (DS Consistem)
-  track: '#eaeaea', // color/surface-hover (DS Consistem)
+  graphite: "var(--text-default)",
+  coral: "var(--accent-highlight)",
+  gold: "var(--accent-warm)",
+  success: "var(--feedback-positive)",
+  muted: "var(--text-muted)",
+  track: "var(--surface-hover)",
 };
 
 // Nota acima de 7 (de 10) é aprovação: a mesma regra do quiz (nota total maior que 70).

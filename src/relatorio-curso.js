@@ -35,9 +35,9 @@ export function relatorioCursoPages({ curso, resumo, alunos, geradoEm }) {
         <td>${escapeHtml(situacaoDo(a))}</td>
       </tr>`).join('');
     blocos.push(`
-      <section class="avl-rel-page" style="position:relative;width:794px;height:1123px;box-sizing:border-box;padding:40px;background:#ffffff;color:#2e2e30;font-family:'DM Sans',sans-serif;">
+      <section class="avl-rel-page" style="position:relative;width:794px;height:1123px;box-sizing:border-box;padding:40px;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);">
         <h1 style="font-size:22px;margin:0 0 4px;">Relatório por curso</h1>
-        <p style="margin:0 0 16px;font-size:13px;color:#6b6b70;">${escapeHtml(curso?.nome || '')} · gerado em ${escapeHtml(geradoEm)}</p>
+        <p style="margin:0 0 16px;font-size:13px;color:var(--text-secondary);">${escapeHtml(curso?.nome || '')} · gerado em ${escapeHtml(geradoEm)}</p>
         ${pagina === 0 ? `
         <p style="margin:0 0 20px;font-size:13px;">
           <strong>${resumo.alunos}</strong> alunos · <strong>${resumo.concluidos}</strong> concluídos ·
@@ -46,19 +46,19 @@ export function relatorioCursoPages({ curso, resumo, alunos, geradoEm }) {
         </p>` : ''}
         <table style="width:100%;border-collapse:collapse;font-size:11px;">
           <thead>
-            <tr style="text-align:left;color:#6b6b70;">
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Aluno</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Progresso</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Área de Negócio</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Time</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Aulas vistas</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Último login</th>
-              <th style="padding:8px 5px;border-bottom:1px solid #e4e4e7;">Situação</th>
+            <tr style="text-align:left;color:var(--text-secondary);">
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Aluno</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Progresso</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Área de Negócio</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Time</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Aulas vistas</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Último login</th>
+              <th style="padding:8px 5px;border-bottom:1px solid var(--border);">Situação</th>
             </tr>
           </thead>
           <tbody>${linhas}</tbody>
         </table>
-        <p style="position:absolute;bottom:24px;font-size:11px;color:#6b6b70;">Página ${pagina + 1} de ${total}</p>
+        <p style="position:absolute;bottom:24px;font-size:11px;color:var(--text-secondary);">Página ${pagina + 1} de ${total}</p>
       </section>`);
   }
   return blocos;

@@ -1,5 +1,7 @@
 import '@consistem/portal-ds/styles.css';
 import '@consistem/portal-ds/fonts.css';
+import logoGrafite from '@consistem/portal-ds/assets/Logos/consistem-logo-grafite.svg?url';
+import simboloCoral from '@consistem/portal-ds/assets/Logos/consistem-simbolo-coral.svg?url';
 import { initializeLessonPlan, refreshLessonPlanPreview } from './lesson-plan.js';
 import { APP_VERSION } from './version.js';
 import './avaliacoes.css';
@@ -404,7 +406,7 @@ downloadStudentReportBtn?.addEventListener('click', async () => {
       scale: 2,
       useCORS: true,
       allowTaint: false,
-      backgroundColor: '#ffffff',
+      backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--surface-default').trim(),
       logging: false,
     });
     const imageData = canvas.toDataURL('image/jpeg', 0.95);
@@ -612,7 +614,7 @@ async function handleReactivateClick(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Não foi possível reativar o acesso.');
-    btn.innerHTML = 'Acesso reativado ✓';
+    btn.innerHTML = 'Acesso reativado';
     const card = btn.closest('.course-card');
     const pill = card?.querySelector('.status-pill.error');
     if (pill) {
@@ -678,10 +680,9 @@ function renderStudentTrails(trails) {
       ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">${t.cursos.map((c) => {
         const cp = Math.min(100, Math.max(0, c.percentual || 0));
         const cdone = c.concluido || cp >= 100;
-        const dot = cdone ? '✓' : c.matriculado ? '●' : '○';
         const col = cdone ? 'var(--success)' : c.matriculado ? 'var(--gold)' : 'var(--graphite-muted)';
         return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 8px;background:var(--surface-muted);border-radius:6px;">
-            <span style="display:flex;align-items:center;gap:6px;"><span style="color:${col};font-weight:700;">${dot}</span> ${escapeHtml(c.titulo_curso)}</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span class="status-dot" style="background:${col}"></span> ${escapeHtml(c.titulo_curso)}</span>
             <span style="font-weight:600;color:${col};">${cp}%</span>
           </div>`;
       }).join('')}</div>`
@@ -691,7 +692,7 @@ function renderStudentTrails(trails) {
         <div class="course-card-body">
           <div class="course-card-status">
             <span class="status-pill ${statusClass}">${statusText}</span>
-            <span style="font-size:11px;color:var(--graphite-muted)">${concluidos}/${total} cursos • ${matriculados} matriculados</span>
+            <span style="font-size:11px;color:var(--graphite-muted)">${concluidos}/${total} cursos · ${matriculados} matriculados</span>
           </div>
           <h4 class="course-card-title">${escapeHtml(t.nome || t.nome_trilha || 'Trilha')}</h4>
           ${t.descricao ? `<p style="font-size:12px;color:var(--graphite-muted);margin:4px 0 8px;">${escapeHtml(t.descricao.slice(0, 180))}</p>` : ''}
@@ -850,8 +851,8 @@ function showDashboard(data) {
     dashDetailTrails.innerHTML = data.trilhas
       .map((t) => {
         const perc = t.progresso != null ? t.progresso : (t.progress || 0);
-        const done = t.concluida ? ' • Concluída' : t.emAndamento ? ` • ${perc}%` : '';
-        return `<span class="trail-chip" title="${escapeHtml(t.nome || t.titulo || 'Trilha')}${done}">${escapeHtml(t.nome || t.titulo || t.nome_trilha || 'Trilha')}${t.concluida ? ' ✓' : ''}</span>`;
+        const done = t.concluida ? ' · Concluída' : t.emAndamento ? ` · ${perc}%` : '';
+        return `<span class="trail-chip" title="${escapeHtml(t.nome || t.titulo || 'Trilha')}${done}">${escapeHtml(t.nome || t.titulo || t.nome_trilha || 'Trilha')}${t.concluida ? '' : ''}</span>`;
       })
       .join('');
   } else {
@@ -2270,7 +2271,7 @@ function nomeDaPessoa(id) {
 // Chips: cada pessoa escolhida aparece como etiqueta, com × para tirar do filtro.
 function renderChips() {
   avaliacoesChips.innerHTML = [...pessoasSelecionadas]
-    .map((id) => `<span class="avl-chip">${escapeHtml(nomeDaPessoa(id))}<button type="button" class="avl-chip__remover" data-remover-pessoa="${id}" aria-label="Remover ${escapeHtml(nomeDaPessoa(id))}">×</button></span>`)
+    .map((id) => `<span class="avl-chip">${escapeHtml(nomeDaPessoa(id))}<button type="button" class="avl-chip__remover" data-remover-pessoa="${id}" aria-label="Remover ${escapeHtml(nomeDaPessoa(id))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></span>`)
     .join('');
   avaliacoesPessoasLimpar.hidden = pessoasSelecionadas.size === 0;
 }
@@ -2453,7 +2454,7 @@ async function gerarRelatorioPdf() {
   // Palco fora da tela: as páginas são montadas aqui, capturadas e descartadas.
   const palco = document.createElement('div');
   palco.id = 'avaliacoesReportHost';
-  palco.style.cssText = 'position:fixed;left:-10000px;top:0;background:#ffffff;';
+  palco.style.cssText = 'position:fixed;left:-10000px;top:0;background:var(--surface-default);';
   document.body.appendChild(palco);
 
   try {
@@ -2471,7 +2472,7 @@ async function gerarRelatorioPdf() {
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
     const paginas = palco.querySelectorAll('.avl-rel-page');
     for (let indice = 0; indice < paginas.length; indice += 1) {
-      const canvas = await html2canvas(paginas[indice], { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+      const canvas = await html2canvas(paginas[indice], { scale: 2, useCORS: true, backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--surface-default').trim(), logging: false });
       if (indice > 0) pdf.addPage();
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
@@ -2571,8 +2572,8 @@ function renderLicenses() {
   setText('licKpiTeto', t.teto > 0 ? `${t.usoPercentual}%` : '-');
   setText('licKpiTetoSub', t.teto > 0
     ? (licLivres < 0
-      ? `${licUsuarios}/${t.teto} em uso • ${Math.abs(licLivres)} acima do teto`
-      : `${licUsuarios}/${t.teto} em uso • ${licLivres} livres`)
+      ? `${licUsuarios}/${t.teto} em uso · ${Math.abs(licLivres)} acima do teto`
+      : `${licUsuarios}/${t.teto} em uso · ${licLivres} livres`)
     : 'configure HOTSCOOL_MAX_ACTIVE_ENROLLMENTS no .env');
   setText('licKpiRisco', String(t.emRisco));
   setText('licKpiBloqueadas', String(t.bloqueadas));
@@ -2591,7 +2592,7 @@ function renderLicenses() {
           <span class="lic-school__name">${escapeHtml(s.name)}</span>
           <strong class="lic-school__users">${users} ${users === 1 ? 'usuário' : 'usuários'}</strong>
         </div>
-        <span class="lic-school__meta">${Number(s.ativas) || 0} matrículas ativas • ${Number(s.bloqueadas) || 0} bloqueadas • ${Number(s.emRisco) || 0} em risco (${Number(s.usuariosTrilha) || 0} só trilha) • ${Number(s.semMatricula) || 0} não matriculados</span>
+        <span class="lic-school__meta">${Number(s.ativas) || 0} matrículas ativas · ${Number(s.bloqueadas) || 0} bloqueadas · ${Number(s.emRisco) || 0} em risco (${Number(s.usuariosTrilha) || 0} só trilha) · ${Number(s.semMatricula) || 0} não matriculados</span>
         <div class="lic-school__bar"><span style="width:${pct}%"></span></div>
       </div>`;
     }).join('');
@@ -2604,7 +2605,7 @@ function renderLicenses() {
   }
   if (licMeta) {
     const when = licData.cachedAt ? new Date(licData.cachedAt).toLocaleString('pt-BR') : '-';
-    licMeta.textContent = `Sincronizado em ${when} • janela de ${licData.windowDays} dias • * dia do cadastro no banco`;
+    licMeta.textContent = `Sincronizado em ${when} · janela de ${licData.windowDays} dias · * dia do cadastro no banco`;
   }
 
   const isNone = licRiskVal === 'none';
@@ -2811,8 +2812,8 @@ async function ensureLicensesLoaded(force = false) {
         if (licMeta) {
           const when = licData.cachedAt ? new Date(licData.cachedAt).toLocaleString('pt-BR') : '-';
           licMeta.textContent = done < schoolList.length
-            ? `Carregando ${done}/${schoolList.length} escolas… • janela de ${licData.windowDays} dias`
-            : `Sincronizado em ${when} • janela de ${licData.windowDays} dias • * data estimada`;
+            ? `Carregando ${done}/${schoolList.length} escolas… · janela de ${licData.windowDays} dias`
+            : `Sincronizado em ${when} · janela de ${licData.windowDays} dias · * data estimada`;
         }
       }
     }));
@@ -2975,3 +2976,7 @@ licSelectAll?.addEventListener('change', () => {
 });
 licBatchRenew?.addEventListener('click', () => runLicBatch('reactivate'));
 licBatchWithdraw?.addEventListener('click', () => runLicBatch('withdraw'));
+
+// Logos vêm do pacote do DS (assets/Logos), não de arquivos do projeto.
+const assetsDs = { 'logo-grafite': logoGrafite, 'simbolo-coral': simboloCoral };
+document.querySelectorAll('[data-ds-asset]').forEach((el) => { const u = assetsDs[el.dataset.dsAsset]; if (u) { if (el.tagName === 'LINK') el.href = u; else el.src = u; } });

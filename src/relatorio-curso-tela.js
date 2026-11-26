@@ -234,7 +234,7 @@ relPdfBtn.addEventListener('click', async () => {
   relPdfBtn.textContent = 'Gerando PDF...';
   // Palco fora da tela: as páginas são montadas, capturadas e descartadas.
   const palco = document.createElement('div');
-  palco.style.cssText = 'position:fixed;left:-10000px;top:0;background:#ffffff;';
+  palco.style.cssText = 'position:fixed;left:-10000px;top:0;background:var(--surface-default);';
   document.body.appendChild(palco);
   try {
     let bibliotecas;
@@ -256,7 +256,7 @@ relPdfBtn.addEventListener('click', async () => {
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
     const paginas = palco.querySelectorAll('.avl-rel-page');
     for (let i = 0; i < paginas.length; i += 1) {
-      const canvas = await html2canvas(paginas[i], { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+      const canvas = await html2canvas(paginas[i], { scale: 2, useCORS: true, backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--surface-default').trim(), logging: false });
       if (i > 0) pdf.addPage();
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
