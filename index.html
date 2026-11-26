@@ -499,9 +499,8 @@
     <!-- ============================================ -->
     <section id="registerTab" class="tab-content" style="display:none">
       <div class="page-title-block">
-        <p class="rel-breadcrumb">Gestão de Alunos / Matrícula individual</p>
         <h1 class="page-title">Matrícula individual</h1>
-        <p class="page-subtitle">Três blocos, nesta ordem. Cada bloco libera o próximo.</p>
+        <p class="page-subtitle">Três etapas, nesta ordem. O cadastro só é concluído com ao menos um curso.</p>
       </div>
 
       <div class="phase-track" id="regPhases" aria-label="Fases do cadastro">
@@ -513,38 +512,16 @@
       <div class="flow-layout">
         <div class="flow-main">
           <!-- Bloco 1: Dados do aluno -->
-          <section class="card flow-block" id="registerFormCard" aria-labelledby="regBlock1Title">
+          <div class="card flow-block" id="registerFormCard">
             <div class="flow-block-header">
-              <span class="flow-step" aria-hidden="true">1</span>
-              <h2 class="card-title" id="regBlock1Title">Dados do aluno</h2>
+              <span class="flow-step">1</span>
+              <h3 class="card-title">Dados do aluno</h3>
               <span class="flow-tag">Obrigatório</span>
             </div>
 
             <form id="registerForm" class="form-stack form-grid-2">
               <div class="form-group">
-                <label class="form-label" for="regName">Nome completo <span class="required">*</span></label>
-                <div class="input-icon-wrapper">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <input type="text" id="regName" placeholder="Ex.: Maria Silva Souza" required autocomplete="name">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="regEmail">E-mail institucional ou pessoal <span class="required">*</span></label>
-                <div class="input-icon-wrapper">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                  <input type="email" id="regEmail" placeholder="aluno@exemplo.com" required autocomplete="email">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="regSchool">Escola de destino Hotscool <span class="required">*</span></label>
+                <label class="form-label">Escola de destino Hotscool <span class="required">*</span></label>
                 <div class="select-wrapper">
                   <select id="regSchool" required>
                     <option value="" disabled selected>Carregando escolas...</option>
@@ -553,29 +530,63 @@
               </div>
 
               <div class="form-group">
+                <label class="form-label">Nome completo <span class="required">*</span></label>
+                <div class="input-icon-wrapper">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <input type="text" id="regName" placeholder="Ex.: Mariana Silva Souza" required autocomplete="name">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">E-mail institucional ou pessoal <span class="required">*</span></label>
+                <div class="input-icon-wrapper">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <input type="email" id="regEmail" placeholder="aluno@exemplo.com" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="form-group">
                 <div class="form-label-row">
-                  <label class="form-label" for="regPassword">Senha provisória <span class="field-optional">Opcional</span></label>
+                  <label class="form-label">Senha provisória <span class="field-optional">Opcional</span></label>
                   <button type="button" class="link-btn" id="resetPasswordBtn">Gerar automaticamente</button>
                 </div>
                 <div class="input-icon-wrapper">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
-                  <input type="text" id="regPassword" placeholder="Vazio gera uma senha segura" autocomplete="new-password">
+                  <input type="text" id="regPassword" placeholder="Vazio gera uma senha segura"
+                    autocomplete="new-password">
                 </div>
                 <span class="field-hint">Opcional. O aluno redefine no primeiro acesso à Hotscool.</span>
               </div>
-              <!-- Envio do e-mail de boas-vindas: sem controle visível no Figma aprovado; mantém o padrão ligado. -->
-              <input type="checkbox" id="regSendEmail" checked hidden>
+
+              <div class="toggle-row form-span-all">
+                <div class="toggle-info">
+                  <div>
+                    <span class="toggle-title">Enviar e-mail de boas-vindas</span>
+                    <span class="toggle-desc">Link de ativação enviado pelo servidor SMTP corporativo</span>
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="regSendEmail" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
             </form>
-          </section>
+          </div>
 
           <!-- Bloco 2: Cursos -->
-          <section class="card flow-block" id="registerCoursesCard" aria-labelledby="regBlock2Title">
+          <div class="card flow-block" id="registerCoursesCard">
             <div class="flow-block-header">
-              <span class="flow-step" aria-hidden="true">2</span>
-              <h2 class="card-title" id="regBlock2Title">Cursos</h2>
+              <span class="flow-step">2</span>
+              <h3 class="card-title">Cursos</h3>
               <span class="flow-tag">Obrigatório</span>
               <span class="course-count-badge" id="coursesBadge">0 cursos selecionados</span>
             </div>
@@ -583,45 +594,46 @@
 
             <div class="courses-toolbar">
               <div class="filter-input-wrapper">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.3-4.3" />
                 </svg>
-                <input type="search" id="courseFilterInput" placeholder="Filtrar cursos..." aria-label="Filtrar cursos">
+                <input type="text" id="courseFilterInput" placeholder="Filtrar cursos...">
+              </div>
+              <div class="courses-actions">
+                <button type="button" class="btn-ghost-sm" id="selectAllBtn">Todos</button>
+                <button type="button" class="btn-ghost-sm" id="deselectAllBtn">Limpar</button>
               </div>
             </div>
 
             <div id="coursesListContainer" class="courses-list">
               <div class="empty-state">Selecione uma escola para carregar os cursos disponíveis.</div>
             </div>
-          </section>
+          </div>
         </div>
 
-        <!-- Bloco 3: Confirmar -->
-        <aside class="card flow-rail" id="regRail" aria-labelledby="regBlock3Title">
+        <!-- Painel 3: Confirmar -->
+        <aside class="card flow-rail" id="regRail">
           <div class="flow-block-header">
-            <span class="flow-step" aria-hidden="true">3</span>
-            <h2 class="card-title" id="regBlock3Title">Confirmar</h2>
+            <span class="flow-step">3</span>
+            <h3 class="card-title">Confirmar</h3>
           </div>
           <p class="flow-block-desc">Resumo do que será gravado</p>
           <ul class="flow-checklist" id="regChecklist">
-            <li data-check="aluno"><span class="check-dot" aria-hidden="true"></span>
+            <li data-check="aluno"><span class="check-dot"></span>
               <div><strong>Aluno</strong><small id="regSumStudent">Preencha nome e e-mail</small></div></li>
-            <li data-check="escola"><span class="check-dot" aria-hidden="true"></span>
+            <li data-check="escola"><span class="check-dot"></span>
               <div><strong>Escola</strong><small id="regSumSchool">Selecione a escola de destino</small></div></li>
-            <li data-check="cursos"><span class="check-dot" aria-hidden="true"></span>
+            <li data-check="cursos"><span class="check-dot"></span>
               <div><strong>Cursos</strong><small id="regSumCourses">Selecione ao menos um curso</small></div></li>
           </ul>
-          <div class="flow-rail-note">
-            <strong>Próximo passo</strong>
-            <p class="flow-block-desc">Cadastrar grava o aluno e envia o link de ativação.</p>
-          </div>
+          <p class="flow-block-desc flow-rail-note">Cadastrar grava o aluno e envia o link de ativação.</p>
           <div class="flow-rail-actions">
             <button type="button" class="btn-coral" id="regSubmitBtn">
               <span id="regBtnText">Cadastrar e matricular</span>
               <span id="regBtnLoader" class="loader" style="display:none"></span>
             </button>
-            <button type="button" class="btn-secondary-outline" id="clearRegisterBtn">Limpar formulário</button>
+            <button type="button" class="btn-ghost" id="clearRegisterBtn">Limpar formulário</button>
           </div>
         </aside>
       </div>

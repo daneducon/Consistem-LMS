@@ -1108,14 +1108,21 @@ function renderCoursesList(courses) {
   coursesListContainer.innerHTML = courses.map((c) => {
     const courseId = Number(c.id);
     const isChecked = selectedCourseIds.has(courseId);
-    // Carga horária ao lado do nome, em pílula coral, com vírgula decimal (ex.: 0,6h), como no Figma.
+    // Carga horária no padrão do Figma: pílula coral logo após o nome, com vírgula decimal (ex.: 0,6h).
     const horas = Number(c.duracao);
-    const duracao = c.duracao && Number.isFinite(horas) ? `${horas.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}h` : '';
+    const duration = c.duracao && Number.isFinite(horas) ? `${horas.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}h` : '';
     return `
       <label class="course-check-item ${isChecked ? 'selected' : ''}" data-id="${courseId}">
         <input type="checkbox" value="${courseId}" ${isChecked ? 'checked' : ''}>
-        <span class="course-check-name">${escapeHtml(c.nome)}</span>
-        ${duracao ? `<span class="course-check-duration">${duracao}</span>` : ''}
+        <div class="course-check-info">
+          <span class="course-check-name-row">
+            <span class="course-check-name">${escapeHtml(c.nome)}</span>
+            ${duration ? `<span class="course-check-duration">${duration}</span>` : ''}
+          </span>
+          <div class="course-check-meta">
+            ${c.categoria ? `<span>${escapeHtml(c.categoria)}</span>` : ''}
+          </div>
+        </div>
       </label>`;
   }).join('');
 

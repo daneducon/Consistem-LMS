@@ -2647,24 +2647,11 @@ body.report-open { overflow: hidden; }
 /* Símbolo da Consistem no cartão de login: grafite (token do DS). */
 .login-card-logo-image { color: var(--text-default); }
 
-/* Cadastro individual · padrão do Figma aprovado (112:952) */
-#registerTab .rel-breadcrumb { font: var(--text-label-regular); color: var(--text-secondary); margin: 0 0 var(--space-8); }
-#registerTab .flow-rail-note { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-24); }
-#registerTab .flow-rail-note strong { font: var(--text-label); }
-#registerTab .courses-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12) var(--space-24); max-height: none; }
-#registerTab .course-check-item { display: flex; align-items: center; gap: var(--space-12); padding: 0; border: 0; background: transparent; cursor: pointer; }
-#registerTab .course-check-item:hover { background: transparent; border: 0; }
-#registerTab .course-check-item.selected { background: transparent; border: 0; }
-#registerTab .course-check-item input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--text-default); }
-#registerTab .course-check-name { font: var(--text-caption); color: var(--text-default); }
-#registerTab .courses-toolbar { margin-bottom: var(--space-16); }
-@media (max-width: 768px) { #registerTab .courses-list { grid-template-columns: minmax(0, 1fr); } }
-
 /* Checklist de confirmação: marcador centralizado na linha do título (20px). */
 .flow-checklist strong { line-height: 20px; }
 .flow-checklist li { align-items: flex-start; }
 .check-dot { margin-top: 1px; }
-.flow-checklist li.is-done .check-dot::after { top: 3px; left: 5px; }
+.flow-checklist li.is-done .check-dot::after { width: 5px; height: 9px; top: 3px; left: 6px; }
 
 /* Carga horária do curso: pílula coral ao lado do nome (Figma). */
 #registerTab .course-check-duration { display: inline-flex; align-items: center; height: 18px; padding: 0 var(--space-8); border-radius: var(--radius-full); background: var(--accent-highlight); color: var(--text-inverse); font: var(--text-label); flex-shrink: 0; }
