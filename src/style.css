@@ -2643,3 +2643,6 @@ body.report-open { overflow: hidden; }
 
 /* Marcador de status em lista (substitui os caracteres decorativos). */
 .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); flex-shrink: 0; }
+
+/* Símbolo da Consistem no cartão de login: grafite (token do DS). */
+.login-card-logo-image { color: var(--text-default); }
