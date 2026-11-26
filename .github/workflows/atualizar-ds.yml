@@ -1,0 +1,98 @@
+# Robô de atualização do DS Consistem: copie para .github/workflows/atualizar-ds.yml
+# no projeto que usa o pacote. Guia completo: pacote/INSTALAR.md, "Atualização automática".
+#
+# Todo dia útil (e quando alguém roda à mão em Actions) ele confere se saiu uma versão
+# nova do pacote do DS. Se saiu, abre um pedido de atualização (PR) que troca a versão
+# exata no package.json e no lock. A prévia do projeto (Vercel ou CI) mostra se algo
+# quebrou. Com a variável DS_AUTOMERGE=true, o PR entra sozinho quando as checagens
+# obrigatórias passam; sem ela, alguém aceita.
+#
+# Por que não o Dependabot: o projeto instala o DS por um apelido
+# ("@consistem/portal-ds": "npm:@gustavoreif-consistem/portal-ds@<versão>"), e não há
+# confirmação de que o Dependabot atualiza dependência com apelido. Este robô faz
+# só isso, do jeito que o guia de instalação manda (versão exata).
+name: Atualizar DS
+
+on:
+  schedule:
+    - cron: '23 11 * * 1-5' # dias úteis, 8h23 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: atualizar-ds
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    env:
+      PACOTE: '@gustavoreif-consistem/portal-ds' # nome no registro
+      APELIDO: '@consistem/portal-ds' # nome no código
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }} # token com read:packages (o .npmrc do projeto o lê)
+      GH_TOKEN: ${{ secrets.DS_BOT_TOKEN || github.token }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DS_BOT_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Comparar a versão em uso com a publicada
+        id: v
+        run: |
+          set -euo pipefail
+          if [ -z "${NPM_TOKEN}" ]; then echo "::error::Falta o secret NPM_TOKEN (token do GitHub com read:packages)."; exit 1; fi
+          atual=$(node -p "const p=require('./package.json'); const d=({...p.dependencies,...p.devDependencies})[process.env.APELIDO]||''; (d.match(/@(\d+\.\d+\.\d+)$/)||[])[1]||''")
+          if [ -z "$atual" ]; then echo "::error::$APELIDO não está numa versão exata no package.json (ver pacote/INSTALAR.md)."; exit 1; fi
+          nova=$(npm view "$PACOTE" version)
+          maior=$(node -p "const [a,b]=['$atual','$nova'].map(v=>v.split('.').map(Number)); (b[0]-a[0]||b[1]-a[1]||b[2]-a[2])>0")
+          echo "Em uso: $atual · publicada: $nova"
+          ramo="ds/portal-ds-$nova"
+          if [ "$maior" != "true" ]; then echo "Já está na versão mais nova."; echo "seguir=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Decide pelo pedido, não pela branch: se uma rodada anterior subiu a
+          # branch e falhou ao abrir o pedido (ex.: Actions sem permissão para
+          # criar PR), a próxima precisa tentar de novo, não pular para sempre.
+          # Pedido fechado conta: quem fechou à mão não quer que ele volte.
+          if [ -n "$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&head=${GITHUB_REPOSITORY_OWNER}:$ramo" --jq '.[].number')" ]; then echo "O pedido para $nova já existe."; echo "seguir=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          { echo "seguir=true"; echo "atual=$atual"; echo "nova=$nova"; echo "ramo=$ramo"; } >> "$GITHUB_OUTPUT"
+
+      - name: Trocar a versão e abrir o pedido
+        if: steps.v.outputs.seguir == 'true'
+        env:
+          ATUAL: ${{ steps.v.outputs.atual }}
+          NOVA: ${{ steps.v.outputs.nova }}
+          RAMO: ${{ steps.v.outputs.ramo }}
+          AUTOMERGE: ${{ vars.DS_AUTOMERGE }}
+        run: |
+          set -euo pipefail
+          npm install --save-exact --ignore-scripts --no-audit --no-fund "$APELIDO@npm:$PACOTE@$NOVA"
+          snapshot=$(node -p "require('./node_modules/$APELIDO/package.json').portalDs?.snapshot ?? '?'")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$RAMO"
+          git add package.json package-lock.json
+          git commit -m "Sobe o DS para $NOVA (snapshot $snapshot)"
+          git push --force -u origin "$RAMO"  # sobrescreve a branch órfã de uma rodada que não abriu o pedido
+          corpo=$(printf '%s\n' \
+            "Versão nova do DS Consistem: \`$ATUAL\` → \`$NOVA\` (snapshot \`$snapshot\`)." \
+            "" \
+            "O que mudou está no \`CHANGELOG.md\` do repositório \`gustavoreif-consistem/ds-consistem\`." \
+            "Confira a prévia antes de aceitar: o visual inteiro vem do pacote, então qualquer tela pode mudar." \
+            "" \
+            "Aberto pelo robô de atualização do DS (\`.github/workflows/atualizar-ds.yml\`).")
+          url=$(gh pr create --base "$BASE" --head "$RAMO" --title "DS: sobe para $NOVA" --body "$corpo")
+          echo "Pedido aberto: $url"
+          # Pedidos de versões mais velhas que ainda estão abertos ficam sem sentido.
+          for n in $(gh pr list --state open --json number,headRefName --jq ".[] | select(.headRefName | startswith(\"ds/portal-ds-\")) | select(.headRefName != \"$RAMO\") | .number"); do
+            gh pr close "$n" --delete-branch --comment "Substituído por $url (versão $NOVA)." || true
+          done
+          if [ "${AUTOMERGE:-}" = "true" ]; then
+            gh pr merge "$url" --auto --merge || echo "::warning::Não consegui ligar a junção automática. Confira 'Allow auto-merge' e a regra de proteção da branch (pacote/INSTALAR.md)."
+          fi

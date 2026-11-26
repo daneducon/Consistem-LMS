@@ -1,3 +1,5 @@
+import '@consistem/portal-ds/styles.css';
+import '@consistem/portal-ds/fonts.css';
 import { initializeLessonPlan, refreshLessonPlanPreview } from './lesson-plan.js';
 import { APP_VERSION } from './version.js';
 import './avaliacoes.css';

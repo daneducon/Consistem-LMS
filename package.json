@@ -16,6 +16,7 @@
     "vite": "^8.2.2"
   },
   "dependencies": {
+    "@consistem/portal-ds": "npm:@gustavoreif-consistem/portal-ds@0.1795016416.0",
     "cookie": "^1.0.2",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
