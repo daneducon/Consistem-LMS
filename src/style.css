@@ -2659,3 +2659,9 @@ body.report-open { overflow: hidden; }
 #registerTab .course-check-name { font: var(--text-caption); color: var(--text-default); }
 #registerTab .courses-toolbar { margin-bottom: var(--space-16); }
 @media (max-width: 768px) { #registerTab .courses-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Checklist de confirmação: marcador centralizado na linha do título (20px). */
+.flow-checklist strong { line-height: 20px; }
+.flow-checklist li { align-items: flex-start; }
+.check-dot { margin-top: 1px; }
+.flow-checklist li.is-done .check-dot::after { top: 3px; left: 5px; }
