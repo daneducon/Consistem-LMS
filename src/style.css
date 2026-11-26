@@ -2655,3 +2655,10 @@ body.report-open { overflow: hidden; }
 
 /* Carga horária do curso: pílula coral ao lado do nome (Figma). */
 #registerTab .course-check-duration { display: inline-flex; align-items: center; height: 18px; padding: 0 var(--space-8); border-radius: var(--radius-full); background: var(--accent-highlight); color: var(--text-inverse); font: var(--text-label); flex-shrink: 0; }
+
+/* Checklist de confirmação: ícone check-circle do DS (estado pendente e concluído). */
+.flow-checklist .check-dot { width: 24px; height: 24px; flex: none; color: var(--surface-active); margin-top: -2px; }
+.flow-checklist li.is-done .check-dot { color: var(--text-default); }
+.flow-checklist .check-on { display: none; }
+.flow-checklist li.is-done .check-on { display: inline; }
+.flow-checklist li.is-done .check-off { display: none; }
