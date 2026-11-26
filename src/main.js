@@ -1108,11 +1108,14 @@ function renderCoursesList(courses) {
   coursesListContainer.innerHTML = courses.map((c) => {
     const courseId = Number(c.id);
     const isChecked = selectedCourseIds.has(courseId);
-    // Lista do Figma aprovado: caixa de seleção com o nome do curso, sem carga horária nem categoria.
+    // Carga horária ao lado do nome, em pílula coral, com vírgula decimal (ex.: 0,6h), como no Figma.
+    const horas = Number(c.duracao);
+    const duracao = c.duracao && Number.isFinite(horas) ? `${horas.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}h` : '';
     return `
       <label class="course-check-item ${isChecked ? 'selected' : ''}" data-id="${courseId}">
         <input type="checkbox" value="${courseId}" ${isChecked ? 'checked' : ''}>
         <span class="course-check-name">${escapeHtml(c.nome)}</span>
+        ${duracao ? `<span class="course-check-duration">${duracao}</span>` : ''}
       </label>`;
   }).join('');
 

@@ -2665,3 +2665,6 @@ body.report-open { overflow: hidden; }
 .flow-checklist li { align-items: flex-start; }
 .check-dot { margin-top: 1px; }
 .flow-checklist li.is-done .check-dot::after { top: 3px; left: 5px; }
+
+/* Carga horária do curso: pílula coral ao lado do nome (Figma). */
+#registerTab .course-check-duration { display: inline-flex; align-items: center; height: 18px; padding: 0 var(--space-8); border-radius: var(--radius-full); background: var(--accent-highlight); color: var(--text-inverse); font: var(--text-label); flex-shrink: 0; }
