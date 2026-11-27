@@ -48,7 +48,9 @@
 .avl-bar__value { font: 600 14px/18px var(--font); color: var(--graphite); text-align: right; }
 
 /* Colunas verticais */
-.avl-columns { display: flex; align-items: flex-end; gap: 12px; height: 220px; padding-top: 8px; }
+.avl-columns { display: flex; align-items: flex-end; gap: 12px; flex: 1 1 auto; height: 220px; min-height: 200px; padding-top: 8px; }
+/* Cartões de gráfico ocupam a altura do grid; o gráfico cresce e a legenda fica centralizada */
+.avl-card:has(> .avl-columns), .avl-card:has(> .avl-stack) { display: flex; flex-direction: column; }
 .avl-column { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 8px; height: 100%; min-width: 0; }
 .avl-column__value { font: 600 12px/16px var(--font); color: var(--graphite); }
 .avl-column__track { width: 100%; max-width: 48px; height: 100%; display: flex; align-items: flex-end; }
@@ -183,14 +185,15 @@
 .avl-kpi__sub { color: var(--text-secondary); }
 
 /* Resultado por tentativa (barras empilhadas) */
-.avl-stack { display: grid; gap: 16px; }
-.avl-stack__cols { display: flex; align-items: flex-end; gap: 16px; height: 200px; }
+.avl-stack { display: flex; flex-direction: column; gap: 16px; flex: 1 1 auto; }
+.avl-stack__cols { display: flex; align-items: flex-end; gap: 16px; flex: 1 1 auto; min-height: 200px; }
 .avl-stack__col { flex: 1; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 8px; height: 100%; min-width: 0; }
 .avl-stack__bar { width: 100%; max-width: 64px; align-self: end; display: flex; flex-direction: column-reverse; border-radius: var(--r-sm) var(--r-sm) 0 0; overflow: hidden; min-height: 0; }
 .avl-stack__seg { display: flex; align-items: center; justify-content: center; font: 600 12px/16px var(--font); color: var(--text-inverse); }
 .avl-stack__seg--rep { background: var(--accent-highlight); }
 .avl-stack__seg--ok { background: var(--success); }
-.avl-legend--row { display: flex; gap: 24px; }
+.avl-legend--row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.avl-card:has(> .avl-columns) > .avl-legend--row { margin-top: 16px; }
 
 /* Distribuição de notas: linha de corte na nota 7 */
 .avl-columns { position: relative; }
