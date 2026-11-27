@@ -2403,6 +2403,7 @@ function renderAvaliacoes() {
   document.getElementById('avlCountTodas').textContent = String(todos.length);
   document.getElementById('avlCountAtivas').textContent = String(ativas);
   document.getElementById('avlCountBloqueadas').textContent = String(bloqueadas);
+  document.getElementById('avlCountSemTentativas').textContent = String(todos.filter((i) => !(Number(i.usadas) > 0)).length);
   document.querySelectorAll('[data-status-filter]').forEach((btn) => {
     const ativo = btn.dataset.statusFilter === avaliacoesStatusFiltro;
     btn.classList.toggle('is-active', ativo);
@@ -2410,8 +2411,11 @@ function renderAvaliacoes() {
   });
 
   const rows = todos
-    .filter((i) => avaliacoesStatusFiltro === 'todas' || (avaliacoesStatusFiltro === 'ativas' ? !estaBloqueada(i) : estaBloqueada(i)))
-    .filter((item) => Number(item.usadas) > 0)
+    .filter((i) => {
+      if (avaliacoesStatusFiltro === 'todas') return true;
+      if (avaliacoesStatusFiltro === 'sem-tentativas') return !(Number(i.usadas) > 0);
+      return avaliacoesStatusFiltro === 'ativas' ? !estaBloqueada(i) : estaBloqueada(i);
+    })
     .filter((item) => !term || `${item.nome} ${item.email}`.toLowerCase().includes(term));
   avaliacoesTbody.innerHTML = rows.length
     ? rows.map(avaliacaoRowHtml).join('')

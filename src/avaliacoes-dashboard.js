@@ -29,7 +29,7 @@ const TIPO_EVENTO = {
   big_insert: 'Texto inserido de uma vez',
   copy_blocked: 'Tentou copiar',
   cut_blocked: 'Tentou recortar',
-  context_blocked: 'Abriu menu de contexto',
+  context_blocked: 'Clicou botão direito do mouse',
   timeout: 'Tempo esgotado',
 };
 
