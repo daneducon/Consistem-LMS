@@ -536,7 +536,7 @@ function renderStudentCourses(courses) {
     const hasCourseRef = Number.isSafeInteger(Number(c.id_curso)) && c.schoolId !== undefined && c.schoolId !== null;
     const reactivateBtn = hasCourseRef
       ? `<button type="button" class="btn-reactivate ${isBlocked ? 'blocked' : 'ghost'}" data-reactivate-course="${escapeHtml(String(c.id_curso))}" data-reactivate-school="${escapeHtml(String(c.schoolId))}" data-reactivate-title="${title}" title="Libera o acesso via API sem precisar abrir o painel da Hotscool">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
           ${isBlocked ? 'Reativar acesso' : 'Liberar acesso'}
         </button>`
       : '';
@@ -544,12 +544,12 @@ function renderStudentCourses(courses) {
     let actions = '';
     if (isDone && certificateUrl) {
       actions = `<a href="${certificateUrl}" target="_blank" rel="noopener noreferrer" class="btn-cert">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
         Ver Certificado Autenticado
       </a>`;
     } else if (!isDone) {
       actions = `<a href="${accessUrl}" target="_blank" rel="noopener noreferrer" class="btn-continue">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="pc-icon" aria-hidden="true" focusable="false"><path d="M7 4.5L19 12L7 19.5V4.5Z"></path></svg>
         Continuar Curso
       </a>`;
     }
@@ -657,7 +657,7 @@ function renderStudentCertificates(certs) {
         <span class="cert-date">Emitido em: ${escapeHtml(c.dataEmissao)}</span>
       </div>
       <a href="${safeHttpsUrl(c.url) || '#'}" target="_blank" rel="noopener noreferrer" class="cert-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
         Abrir PDF
       </a>
     </div>`).join('');
@@ -1870,7 +1870,7 @@ function renderPreviewTable(students) {
         <td><span class="status-ready">Pronto p/ envio</span></td>
         <td>
           <button type="button" class="btn-remove-row" data-remove-idx="${idx}" title="Remover">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
           </button>
         </td>
       </tr>`;
@@ -1929,7 +1929,7 @@ if (btnExecuteEnrollments) {
       return `
         <div class="log-row" id="execRow-${idx}">
           <div class="log-icon pending">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg>
           </div>
           <div class="log-info">
             <div class="log-name">${escapeHtml(s.nome)}</div>
@@ -1957,7 +1957,7 @@ if (btnExecuteEnrollments) {
       }
       if (rowEl) {
         const icon = rowEl.querySelector('.log-icon');
-        if (icon) { icon.className = 'log-icon running'; icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'; }
+        if (icon) { icon.className = 'log-icon running'; icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>'; }
       }
 
       // Campos Universidade Consistem: prioridade para valor da linha CSV, fallback para campo do lote
@@ -2022,7 +2022,7 @@ if (btnExecuteEnrollments) {
         const textReport = executionReport.map((r) => `${r.aluno} (${r.email}): ${r.status} ${r.matriculas ? `- ${r.matriculas} cursos` : `- Erro: ${r.erro}`}`).join('\n');
         navigator.clipboard.writeText(textReport).then(() => {
           btnCopyLog.textContent = 'Copiado!';
-          setTimeout(() => { btnCopyLog.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar Relatório de Execução (.CSV)'; }, 2000);
+          setTimeout(() => { btnCopyLog.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Baixar Relatório de Execução (.CSV)'; }, 2000);
         });
       };
     }
@@ -2278,7 +2278,7 @@ function nomeDaPessoa(id) {
 // Chips: cada pessoa escolhida aparece como etiqueta, com × para tirar do filtro.
 function renderChips() {
   avaliacoesChips.innerHTML = [...pessoasSelecionadas]
-    .map((id) => `<span class="avl-chip">${escapeHtml(nomeDaPessoa(id))}<button type="button" class="avl-chip__remover" data-remover-pessoa="${id}" aria-label="Remover ${escapeHtml(nomeDaPessoa(id))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></span>`)
+    .map((id) => `<span class="avl-chip">${escapeHtml(nomeDaPessoa(id))}<button type="button" class="avl-chip__remover" data-remover-pessoa="${id}" aria-label="Remover ${escapeHtml(nomeDaPessoa(id))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="pc-icon" aria-hidden="true" focusable="false"><path d="M6 6L18 18"></path><path d="M18 6L6 18"></path></svg></button></span>`)
     .join('');
   avaliacoesPessoasLimpar.hidden = pessoasSelecionadas.size === 0;
 }

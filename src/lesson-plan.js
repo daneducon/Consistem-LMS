@@ -158,9 +158,9 @@ function renderStepper() {
 function renderUpload() {
   const analysis = state.analysis;
   // Mesmo molde da Matrícula em lote: blocos numerados + painel "Próximo passo".
-  const icoUpload = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
-  const icoDown = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-  const icoCopy = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const icoUpload = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="pc-icon" aria-hidden="true" focusable="false"><path d="M12 15.5V4.5"></path><path d="M7.5 9L12 4.5L16.5 9"></path><path d="M4.5 15V18C4.5 18.83 5.17 19.5 6 19.5H18C18.83 19.5 19.5 18.83 19.5 18V15"></path></svg>';
+  const icoDown = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>';
+  const icoCopy = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>';
   const hasUnits = state.plan.unidades.length > 0;
   const diagnostic = analysis
     ? `<div class="lesson-analysis-metrics"><div><strong>${analysis.totalUnits}</strong><span>Aulas extraídas</span></div><div><strong>${analysis.sheets.length}</strong><span>Abas analisadas</span></div><div><strong>${analysis.gerconName ? 'Sim' : 'Não'}</strong><span>Gercon encontrada</span></div></div>

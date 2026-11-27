@@ -3,6 +3,7 @@
 // ela avisa esta tela por eventos e esta tela aciona os botões dela.
 import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '@consistem/portal-ds';
+import { TrendingUp, Award, Star } from 'lucide-react';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' ? u.href : null; } catch { return null; } };
@@ -24,13 +25,10 @@ function ordenar(lista, modo) {
   return c;
 }
 
-// Ícones de traço no padrão do DS (grade 24, 1,75, currentColor). O conjunto Icon do DS não tem estes três.
-const Traco = ({ children }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
-);
-const IconeTendencia = () => <Traco><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></Traco>;
-const IconePremio = () => <Traco><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></Traco>;
-const IconeEstrela = () => <Traco><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></Traco>;
+// Ícones que não estão no conjunto Icon do DS vêm do lucide-react, com traço 1,75 e tamanho 20 em KPI.
+const IconeTendencia = () => <TrendingUp size={20} strokeWidth={1.75} aria-hidden="true" />;
+const IconePremio = () => <Award size={20} strokeWidth={1.75} aria-hidden="true" />;
+const IconeEstrela = () => <Star size={20} strokeWidth={1.75} aria-hidden="true" />;
 
 function Chip({ tom = 'neutro', children }) {
   return <span className={`cons-chip cons-chip--${tom}`}>{children}</span>;

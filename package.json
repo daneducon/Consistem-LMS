@@ -17,7 +17,7 @@
     "vite": "^8.2.2"
   },
   "dependencies": {
-    "@consistem/portal-ds": "npm:@gustavoreif-consistem/portal-ds@0.1795016416.0",
+    "@consistem/portal-ds": "npm:@gustavoreif-consistem/portal-ds@0.1795780789.0",
     "cookie": "^1.0.2",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -26,6 +26,7 @@
     "html2canvas": "^1.4.1",
     "jose": "^6.2.11",
     "jspdf": "^4.2.1",
+    "lucide-react": "^1.82.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
