@@ -2411,6 +2411,7 @@ function renderAvaliacoes() {
 
   const rows = todos
     .filter((i) => avaliacoesStatusFiltro === 'todas' || (avaliacoesStatusFiltro === 'ativas' ? !estaBloqueada(i) : estaBloqueada(i)))
+    .filter((item) => Number(item.usadas) > 0)
     .filter((item) => !term || `${item.nome} ${item.email}`.toLowerCase().includes(term));
   avaliacoesTbody.innerHTML = rows.length
     ? rows.map(avaliacaoRowHtml).join('')
