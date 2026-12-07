@@ -2,6 +2,7 @@
 // Colunas Área de Negócio e Time vêm do WordPress (perfil do colaborador, anexado em lib/relatorio-curso.js).
 import { escapeHtml, kpiCard } from './avaliacoes-dashboard.js';
 import { buildCsvCurso, relatorioCursoPages } from './relatorio-curso.js';
+import { setBusy, skeletonKpis, skeletonRows, markBusy } from './loading.js';
 
 const el = (id) => document.getElementById(id);
 const relEscola = el('relEscola');
@@ -26,6 +27,7 @@ let filtro = 'todos';
 let filtroTime = '';
 let filtroArea = '';
 let carregamentoTimer = null;
+let liberarOcupado = () => {};
 
 // Etapas do carregamento por tempo decorrido — o servidor não envia progresso,
 // então o texto muda conforme a espera (a primeira carga monta o diretório do
@@ -45,6 +47,11 @@ function iniciarCarregamento() {
   relStatus.textContent = '';
   if (relLoadingTempo) relLoadingTempo.textContent = '0s';
   if (relLoadingEtapa) relLoadingEtapa.textContent = ETAPAS_CARREGAMENTO[0][1];
+  // Layout conhecido: skeleton nos cartões e na tabela; a barra de progresso segue determinada.
+  liberarOcupado = markBusy(relKpis);
+  relKpis.innerHTML = skeletonKpis();
+  relTbody.innerHTML = skeletonRows(6);
+  if (relTableWrap) relTableWrap.hidden = false;
   clearInterval(carregamentoTimer);
   carregamentoTimer = setInterval(() => {
     const segundos = Math.round((Date.now() - inicio) / 1000);
@@ -57,6 +64,8 @@ function iniciarCarregamento() {
 function encerrarCarregamento() {
   clearInterval(carregamentoTimer);
   carregamentoTimer = null;
+  liberarOcupado();
+  liberarOcupado = () => {};
   if (relLoading) relLoading.hidden = true;
   if (relTableWrap) relTableWrap.hidden = false;
 }
@@ -180,6 +189,8 @@ relCurso.addEventListener('change', async () => {
     dados = json;
     render();
   } catch (error) {
+    relKpis.innerHTML = '';
+    relTbody.innerHTML = '';
     relStatus.textContent = error.message;
   } finally {
     encerrarCarregamento();
@@ -229,9 +240,7 @@ relCsvBtn.addEventListener('click', () => {
 
 relPdfBtn.addEventListener('click', async () => {
   if (!dados) return;
-  const original = relPdfBtn.textContent;
-  relPdfBtn.disabled = true;
-  relPdfBtn.textContent = 'Gerando PDF...';
+  const restaurarPdf = setBusy(relPdfBtn, 'Gerando PDF…');
   // Palco fora da tela: as páginas são montadas, capturadas e descartadas.
   const palco = document.createElement('div');
   palco.style.cssText = 'position:fixed;left:-10000px;top:0;background:var(--surface-default);';
@@ -265,7 +274,6 @@ relPdfBtn.addEventListener('click', async () => {
     relStatus.textContent = 'Não foi possível gerar o PDF. Tente novamente.';
   } finally {
     palco.remove();
-    relPdfBtn.disabled = false;
-    relPdfBtn.textContent = original;
+    restaurarPdf();
   }
 });

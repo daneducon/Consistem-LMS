@@ -53,6 +53,8 @@ function loadState() {
 let root;
 let state = loadState();
 let busy = false;
+// Spinner + rótulo dentro do botão (mesmo padrão de src/loading.js).
+const SPINNER_LABEL = (label) => `<span class="btn-spinner" role="status"><span class="btn-spinner__ring" aria-hidden="true"></span><span>${label}</span></span>`;
 let feedback = null;
 let programCatalogPromise;
 let aiLoading = false;
@@ -176,7 +178,7 @@ function renderUpload() {
           <input type="file" id="lessonFileInput" class="file-input-hidden" accept=".xlsx,.xls,.csv,.txt" ${busy ? 'disabled' : ''}>
           <div class="dropzone-inner">
             <div class="dropzone-icon-box">${icoUpload}</div>
-            <p class="dropzone-title">${busy ? 'Analisando a planilha...' : analysis ? escapeHtml(analysis.fileName) : 'Arraste a planilha aqui ou clique para selecionar'}</p>
+            <p class="dropzone-title">${busy ? SPINNER_LABEL('Analisando a planilha…') : analysis ? escapeHtml(analysis.fileName) : 'Arraste a planilha aqui ou clique para selecionar'}</p>
             <p class="dropzone-sub">${analysis ? `${analysis.totalUnits} aulas identificadas na aba ${escapeHtml(analysis.matrixName)}` : 'XLSX, XLS ou CSV · até 10 MB'}</p>
           </div>
         </label>
@@ -303,7 +305,7 @@ function paginateLessonPreview() {
 }
 
 function renderPreview() {
-  return `<div class="lesson-preview-toolbar lesson-card"><div><span class="lesson-kicker">DOCUMENTO INSTITUCIONAL</span><h2>Visualização do plano de ensino</h2><p>Revise a composição antes de baixar o PDF multipágina.</p></div><button type="button" class="btn-coral" data-action="pdf" ${busy ? 'disabled' : ''}>${busy ? 'Gerando documento...' : 'Baixar Plano de Ensino'}</button></div>
+  return `<div class="lesson-preview-toolbar lesson-card"><div><span class="lesson-kicker">DOCUMENTO INSTITUCIONAL</span><h2>Visualização do plano de ensino</h2><p>Revise a composição antes de baixar o PDF multipágina.</p></div><button type="button" class="btn-coral" data-action="pdf" ${busy ? 'disabled aria-busy="true"' : ''}>${busy ? SPINNER_LABEL('Gerando documento…') : 'Baixar Plano de Ensino'}</button></div>
   ${state.pdfDownloaded ? `<div class="lesson-feedback success">PDF gerado com sucesso.</div><div class="lesson-card lesson-xml-prompt"><div><strong>Deseja preparar o rascunho para o site?</strong><p>Informe a URL pública do PDF para vinculá-la ao XML WordPress.</p></div><button type="button" class="btn-ghost" data-action="hide-url">Agora não</button><button type="button" class="btn-coral" data-action="show-url">Preparar XML</button></div>` : ''}
   ${state.showUrl ? `<form id="lessonUrlForm" class="lesson-card lesson-url-form"><div><span class="lesson-kicker">VÍNCULO DO DOCUMENTO</span><h2>URL pública do plano de ensino</h2><p>Envie o PDF ao WordPress e informe o endereço HTTPS do arquivo.</p></div><label class="lesson-field"><span>URL do PDF *</span><input type="url" id="lessonPdfUrl" value="${escapeHtml(state.plan.wordpressData.linkPlanoEnsinoPdf)}" placeholder="https://..." required></label><button type="submit" class="btn-coral">Confirmar e continuar</button></form>` : ''}
   ${feedbackHtml()}<div class="lesson-preview-stage">${renderDocumentContent()}</div><div class="lesson-footer-actions"><button type="button" class="btn-ghost" data-action="back">Editar formulário</button>${state.plan.wordpressData.linkPlanoEnsinoPdf ? '<button type="button" class="btn-coral" data-action="next">Preparar WordPress</button>' : ''}</div>`;
@@ -444,7 +446,7 @@ async function handleAction(button) {
   if (action === 'pdf') {
     busy = true;
     button.disabled = true;
-    button.textContent = 'Gerando documento...';
+    button.innerHTML = SPINNER_LABEL('Gerando documento…');
     try { await downloadLessonPdf(state.plan); state.pdfDownloaded = true; feedback = null; saveState(); }
     catch (error) {
       console.error('Erro ao gerar o plano de ensino em PDF:', error);

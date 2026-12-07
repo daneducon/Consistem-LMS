@@ -1015,8 +1015,13 @@
       </div>
       <div class="avl-toolbar">
         <input id="relBusca" class="avl-toolbar__search" type="search" placeholder="Buscar por nome ou e-mail" />
-        <button type="button" class="btn-secondary-outline" id="relPdfBtn">Gerar PDF</button>
-        <button type="button" class="btn-secondary-outline" id="relCsvBtn">Exportar CSV</button>
+        <details class="export-menu">
+          <summary class="btn-secondary-outline">Exportar</summary>
+          <div class="export-menu__list">
+            <button type="button" class="btn-secondary-outline" id="relPdfBtn">Gerar PDF</button>
+            <button type="button" class="btn-secondary-outline" id="relCsvBtn">Exportar CSV</button>
+          </div>
+        </details>
       </div>
       <div class="avl-tabs" role="group" aria-label="Filtrar alunos por situação">
         <button type="button" class="avl-tab is-active" data-rel-filter="todos" aria-pressed="true">Todos (<span id="relCountTodos">0</span>)</button>
@@ -1098,8 +1103,13 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-cw" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
           Atualizar
         </button>
-        <button type="button" class="btn-secondary-outline" id="avaliacoesPdfBtn">Gerar PDF</button>
-        <button type="button" class="btn-secondary-outline" id="avaliacoesCsvBtn">Exportar CSV</button>
+        <details class="export-menu">
+          <summary class="btn-secondary-outline">Exportar</summary>
+          <div class="export-menu__list">
+            <button type="button" class="btn-secondary-outline" id="avaliacoesPdfBtn">Gerar PDF</button>
+            <button type="button" class="btn-secondary-outline" id="avaliacoesCsvBtn">Exportar CSV</button>
+          </div>
+        </details>
       </div>
       <div class="avl-tabs" role="group" aria-label="Filtrar alunos por situação">
         <button type="button" class="avl-tab is-active" data-status-filter="todas" aria-pressed="true">Todas (<span id="avlCountTodas">0</span>)</button>

@@ -6,6 +6,7 @@ import simboloCoral from '@consistem/portal-ds/assets/Logos/consistem-simbolo-co
 import simboloBranco from '@consistem/portal-ds/assets/Logos/consistem-simbolo-branco.svg?url';
 import { initializeLessonPlan, refreshLessonPlanPreview } from './lesson-plan.js';
 import { APP_VERSION } from './version.js';
+import { setBusy, skeletonKpis, skeletonCards, skeletonRows, markBusy } from './loading.js';
 import './avaliacoes.css';
 import { buildCsv, buildScope, reportPages } from './avaliacoes-relatorio.js';
 import { ensureRelatorioCursoLoaded } from './relatorio-curso-tela.js';
@@ -384,9 +385,7 @@ document.addEventListener('keydown', (event) => {
 });
 downloadStudentReportBtn?.addEventListener('click', async () => {
   const reportPage = document.getElementById('studentReportPage');
-  const originalContent = downloadStudentReportBtn.innerHTML;
-  downloadStudentReportBtn.disabled = true;
-  downloadStudentReportBtn.textContent = 'Gerando PDF...';
+  const restaurarRelatorio = setBusy(downloadStudentReportBtn, 'Gerando PDF…');
 
   try {
     const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
@@ -425,8 +424,7 @@ downloadStudentReportBtn?.addEventListener('click', async () => {
   } catch {
     alert('Não foi possível gerar o PDF. Tente novamente.');
   } finally {
-    downloadStudentReportBtn.disabled = false;
-    downloadStudentReportBtn.innerHTML = originalContent;
+    restaurarRelatorio();
   }
 });
 
@@ -2438,6 +2436,10 @@ function atualizarTudo() {
 async function ensureAvaliacoesLoaded(force = false) {
   if (avaliacoesLoaded && !force) return atualizarTudo();
   avaliacoesStatus.textContent = 'Carregando...';
+  // Layout conhecido: skeleton nos cartões, gráficos e tabela até os dados chegarem.
+  const liberar = markBusy(avaliacoesDashboard);
+  avaliacoesDashboard.innerHTML = `<div class="avl-kpis">${skeletonKpis()}</div><div class="avl-grid">${skeletonCards()}</div>`;
+  avaliacoesTbody.innerHTML = skeletonRows(6);
   try {
     const res = await fetch('/api/licenses?view=avaliacoes');
     const data = await res.json();
@@ -2448,7 +2450,11 @@ async function ensureAvaliacoesLoaded(force = false) {
     atualizarFiltrosAvaliacoes();
     atualizarTudo();
   } catch (error) {
+    avaliacoesDashboard.innerHTML = '';
+    avaliacoesTbody.innerHTML = '<tr><td colspan="6">Não foi possível carregar. Use Atualizar para tentar de novo.</td></tr>';
     avaliacoesStatus.textContent = error.message;
+  } finally {
+    liberar();
   }
 }
 
@@ -2459,9 +2465,7 @@ async function gerarRelatorioPdf() {
     avaliacoesStatus.textContent = 'Nenhuma pessoa com o filtro atual. Ajuste os filtros antes de gerar o relatório.';
     return;
   }
-  const original = avaliacoesPdfBtn.innerHTML;
-  avaliacoesPdfBtn.disabled = true;
-  avaliacoesPdfBtn.textContent = 'Gerando PDF...';
+  const restaurarPdf = setBusy(avaliacoesPdfBtn, 'Gerando PDF…');
 
   // Palco fora da tela: as páginas são montadas aqui, capturadas e descartadas.
   const palco = document.createElement('div');
@@ -2493,8 +2497,7 @@ async function gerarRelatorioPdf() {
     avaliacoesStatus.textContent = 'Não foi possível gerar o PDF. Tente novamente.';
   } finally {
     palco.remove();
-    avaliacoesPdfBtn.disabled = false;
-    avaliacoesPdfBtn.innerHTML = original;
+    restaurarPdf();
   }
 }
 

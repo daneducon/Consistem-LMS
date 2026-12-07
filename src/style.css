@@ -2662,3 +2662,32 @@ body.report-open { overflow: hidden; }
 .flow-checklist .check-on { display: none; }
 .flow-checklist li.is-done .check-on { display: inline; }
 .flow-checklist li.is-done .check-off { display: none; }
+
+/* ---------- CARREGAMENTO · skeleton, spinner no botão ---------- */
+.skel-bar { display: block; }
+.skel-circle { border-radius: var(--r-full); }
+.skel-block { border-radius: var(--r-8); }
+.skel-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
+.btn-spinner { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); }
+.btn-spinner__ring { width: 16px; height: 16px; border-radius: var(--r-full); border: 2px solid currentColor; border-top-color: transparent; opacity: 0.85; animation: btnSpin 0.8s linear infinite; }
+@keyframes btnSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-spinner__ring { animation: none; border-top-color: currentColor; opacity: 0.35; } }
+
+/* ---------- LEI DE FITTS · alvos de 44 px ---------- */
+:is(#avaliacoesTab, #relatorioCursoTab) .avl-tab { min-height: var(--target-min, 44px); }
+:is(#avaliacoesTab, #relatorioCursoTab) .avl-tabs { gap: var(--space-8); }
+:is(#avaliacoesTab, #relatorioCursoTab, #licensesTab) table .btn-coral,
+:is(#avaliacoesTab, #relatorioCursoTab, #licensesTab) table .btn-secondary-outline { min-height: var(--target-min, 44px); }
+#licensesTab .filter-chip { min-height: var(--target-min, 44px); }
+#licensesTab table label:has(input[type="checkbox"]), #avaliacoesTab table label:has(input[type="checkbox"]) { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target-min, 44px); min-height: var(--target-min, 44px); cursor: pointer; }
+
+/* ---------- LEI DE HICK · ações secundárias agrupadas em "Exportar" ---------- */
+.export-menu { position: relative; }
+.export-menu > summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); min-height: var(--target-min, 44px); cursor: pointer; }
+.export-menu > summary::-webkit-details-marker { display: none; }
+.export-menu > summary::after { content: ''; width: 6px; height: 6px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.export-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.export-menu__list { position: absolute; right: 0; top: calc(100% + var(--space-8)); z-index: 20; min-width: 200px; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-8); background: var(--surface-default); border: var(--border-width-hairline) solid var(--border); border-radius: var(--r-8); box-shadow: var(--shadow-card); }
+.export-menu__list .btn-secondary-outline { width: 100%; justify-content: center; min-height: var(--target-min, 44px); }
+
+.avl-card > .skel-bar { margin-bottom: var(--space-8); }
